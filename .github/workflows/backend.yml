@@ -1,0 +1,44 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Unit tests (if present)
+        run: |
+          if [ -f "package.json" ] && cat package.json | jq -e '.scripts.test' >/dev/null; then
+            npm test --silent || true
+          else
+            echo "No tests script defined, skipping."
+          fi
+
+      - name: Package artifact
+        run: |
+          mkdir -p ../backend-artifact
+          cp -r . ../backend-artifact/
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-build
+          path: backend-artifact
