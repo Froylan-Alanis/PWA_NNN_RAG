@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+pwa/dist/
+backend/coverage/
+pwa/coverage/
+coverage-merged/
+
+# Env
+.env
+.env.*
+backend/.env
+pwa/.env
+
+# Editor/OS
+.vscode/
+.DS_Store
