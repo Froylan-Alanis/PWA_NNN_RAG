@@ -8,40 +8,47 @@ body {
   background: none !important;
 }
 
-/* Fondo a pantalla completa con degradado azul (sin bloquear scroll) */
+/* Fondo a pantalla completa con degradado azul */
 .app-bg {
-  width: 100%;
-  min-height: 100svh; /* alto real en móviles */
+  width: 100vw;
+  height: 100vh;
+  /* Cubrir toda la pantalla */
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: radial-gradient(
-    circle at top,
-    #4fc3f7 0%,
-    #0d47a1 45%,
-    #001b3a 100%
-  );
+  background: radial-gradient(circle at top,
+      #4fc3f7 0%,
+      #0d47a1 45%,
+      #001b3a 100%);
 
-  position: relative; /* antes fixed: causaba problemas en móvil */
+  position: fixed;
+  /* OBLIGA a ocupar todo el fondo */
+  top: 0;
+  left: 0;
   margin: 0;
   padding: 0;
 }
 
-#root { width: 100%; height: 100%; }
 
-/* --------- Login / Home Cards --------- */
+
+/* Card central tipo login moderno */
 .login-card {
   width: 375px;
+  /* Más ancho = más elegante */
   background: rgba(255, 255, 255, 0.97);
   border-radius: 14px;
   padding: 28px;
+  /* Menos espacio arriba */
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  /* Menos separación vertical */
 }
 
+
+/* Título */
 .title-center {
   text-align: center;
   font-size: 18px;
@@ -53,10 +60,13 @@ body {
   color: #0a2c5f;
 }
 
+
+/* Etiquetas */
 label {
   display: block;
   margin-bottom: 4px;
   margin-left: 2px;
+  /* Mínimo ajuste visual */
   font-size: 13px;
   font-weight: 600;
   color: #555;
@@ -68,9 +78,11 @@ label {
   flex-direction: column;
 }
 
+/* Ajuste del input para centrar TOTAL */
 .input-box {
   width: 100%;
   padding: 9px 12px;
+  /* más simétrico */
   border-radius: 5px;
   border: 1px solid #d3d8de;
   background: #ffffff;
@@ -80,11 +92,16 @@ label {
   color: #333 !important;
 }
 
-.input-box::placeholder { color: #9aa1a8; opacity: 1; }
+.input-box::placeholder {
+  color: #9aa1a8;
+  opacity: 1;
+}
 
+/* Botón principal */
 .btn {
   width: 100%;
   padding: 9px 12px;
+  /* Igual que input */
   font-size: 14px;
   border-radius: 5px;
   background: linear-gradient(90deg, #1976d2, #0a57aa);
@@ -97,8 +114,12 @@ label {
   margin-bottom: 6px;
 }
 
-.btn:hover { background: #1565c0; }
 
+.btn:hover {
+  background: #1565c0;
+}
+
+/* Enlace inferior */
 .link {
   width: 100%;
   text-align: center;
@@ -108,8 +129,10 @@ label {
   text-decoration: underline;
   cursor: pointer;
   display: block;
+  /* OK, este sí lo necesita */
 }
 
+/* Para links del header en otras pantallas */
 .header-menu {
   display: flex;
   justify-content: flex-end;
@@ -118,7 +141,38 @@ label {
   font-size: 14px;
   font-weight: 600;
 }
-.header-menu a { color: #12325b; text-decoration: none; }
+
+.header-menu a {
+  color: #12325b;
+  text-decoration: none;
+}
+
+/* Tarjetas para resultados/historial */
+.card {
+  color: #0a2c5f !important;
+  /* azul clínico */
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+/* Títulos dentro del panel derecho */
+.result-panel h2,
+.result-panel h3 {
+  color: #0a2c5f !important;
+}
+
+/* Texto general del panel derecho */
+.result-panel {
+  color: #0a2c5f !important;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
 
 /* ---- Card para HOME ---- */
 .home-card {
@@ -131,7 +185,9 @@ label {
   flex-direction: column;
   gap: 18px;
   position: relative;
+  /* necesario para posicionar icono */
 }
+
 
 .textarea-box {
   width: 100%;
@@ -146,24 +202,35 @@ label {
   color: #333;
 }
 
-/* ---------- Resultados / Historial Tarjetas ---------- */
-.card {
-  color: #0a2c5f !important;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid #cfd8dc;
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  word-wrap: break-word;
-  overflow-wrap: anywhere;
+/* --- Layout dividido izquierda/derecha --- */
+.search-layout {
+  width: 85%;
+  height: 80%;
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-/* Títulos dentro del panel derecho */
-.result-panel h2,
-.result-panel h3 { color: #0a2c5f !important; }
+/* Panel donde está el formulario */
+.search-panel {
+  width: 35%;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
 
-/* Texto general del panel derecho */
-.result-panel { color: #0a2c5f !important; }
+/* Panel donde aparecen los resultados */
+.result-panel {
+  width: 55%;
+  height: 80vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
 
 .result-title {
   text-align: center;
@@ -201,6 +268,7 @@ label {
   align-items: center;
   z-index: 999999;
 }
+
 .spinner {
   width: 60px;
   height: 60px;
@@ -209,6 +277,7 @@ label {
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
+
 .loading-msg {
   margin-top: 20px;
   color: white;
@@ -216,9 +285,15 @@ label {
   font-weight: 500;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* -------- HISTORIAL -------- */
+
 .history-card {
   width: 70%;
   max-height: 80%;
@@ -229,11 +304,13 @@ label {
   display: flex;
   flex-direction: column;
 }
+
 .history-list {
   margin-top: 10px;
   overflow-y: auto;
   max-height: calc(80vh - 100px);
 }
+
 .history-item {
   border-radius: 10px;
   border: 1px solid #cfd8dc;
@@ -241,6 +318,7 @@ label {
   margin-bottom: 10px;
   background: #fdfdfd;
 }
+
 .history-header {
   display: flex;
   justify-content: space-between;
@@ -248,18 +326,35 @@ label {
   margin-bottom: 6px;
   color: #546e7a;
 }
-.history-date { font-weight: 600; }
-.history-libro { font-style: italic; }
-.history-body { font-size: 14px; color: #0a2c5f; }
-.history-dx { margin-top: 4px; color: #1b5e20; }
-.justificacion, .criterios {
+
+.history-date {
+  font-weight: 600;
+}
+
+.history-libro {
+  font-style: italic;
+}
+
+.history-body {
+  font-size: 14px;
+  color: #0a2c5f;
+}
+
+.history-dx {
+  margin-top: 4px;
+  color: #1b5e20;
+}
+
+.justificacion,
+.criterios {
   margin-top: 6px;
   padding-left: 4px;
   font-size: 13px;
   color: #0a2c5f;
   opacity: 0.9;
 }
-.btn-detail, .btn-history-btn {
+
+.btn-detail {
   margin-top: 10px;
   padding: 6px 12px;
   background: #1976d2;
@@ -269,7 +364,10 @@ label {
   cursor: pointer;
   font-size: 14px;
 }
-.btn-detail:hover, .btn-history-btn:hover { background: #125ca1; }
+
+.btn-detail:hover {
+  background: #125ca1;
+}
 
 .result-panel-large {
   width: 60%;
@@ -281,7 +379,13 @@ label {
   margin: auto;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
 }
-.detalle-frag { margin-top: 5px; font-size: 13px; color: #333; }
+
+.detalle-frag {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #333;
+}
+
 .history-tag {
   display: inline-block;
   background: #e6f0ff;
@@ -293,136 +397,49 @@ label {
   font-size: 14px;
 }
 
-/* ==============  VARIABLES Y BASE (RESPONSIVE)  ============== */
-:root{
-  --radius: 14px;
-  --space: 16px;
-  --space-lg: 24px;
-  --shadow: 0 10px 25px rgba(0,0,0,.08);
-  --font-sm: clamp(12px, 1.6vw, 14px);
-  --font-md: clamp(14px, 1.8vw, 16px);
-  --font-lg: clamp(16px, 2.2vw, 20px);
+.btn-history-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #1976d2;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-/* iOS/Android barras dinámicas */
-html, body, #root { height: 100%; }
-.app-bg{
-  padding:
-    max(12px, env(safe-area-inset-top))
-    max(12px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(12px, env(safe-area-inset-left));
+.b.btn-history-btn:hover {
+  background: #125ca1;
 }
 
-/* ==============  LAYOUT PRINCIPAL  ============== */
-/* Escritorio/laptop: 2 columnas */
-.search-layout{
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--space-lg);
-  align-items: start;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Paneles */
-.search-panel,
-.result-panel{
-  background: rgba(255,255,255,.9);
-  backdrop-filter: blur(6px);
-  border-radius: var(--radius);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow);
-}
-
-/* Panel izquierdo (form) y derecho (resultados) en desktop */
-.search-panel { width: 100%; }
-.result-panel {
-  width: 100%;
-  /* sin height fija; el alto se controla en móviles con max-height */
-  overflow-y: auto;
-}
-
-.title-left{ font-size: clamp(20px, 3vw, 28px); margin-bottom: 10px; }
-.result-title{ font-size: clamp(18px, 2.5vw, 24px); margin-bottom: 8px; }
-
-label{ font-size: var(--font-sm); opacity:.9; }
-.input-box, .textarea-box{
-  width: 100%;
-  font-size: var(--font-md);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-/* Cards de resultados (responsive) */
-.card{
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin: 10px 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,.06);
-  background: #fff;
-}
-
-/* ====== Botones flotantes de navegación (una sola versión) ====== */
-.nav-btn{
-  position: fixed;
-  z-index: 20;
-  top: calc(10px + env(safe-area-inset-top));
-  width: 44px; height: 44px; /* tamaño táctil */
-  display: grid; place-items: center;
-  border-radius: 12px;
+/* === Botones globales de navegación === */
+.nav-btn {
+  position: absolute;
+  top: 20px;
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: var(--shadow);
+  padding: 8px 10px;
+  border-radius: 10px;
   cursor: pointer;
   backdrop-filter: blur(4px);
   transition: 0.2s;
-}
-.nav-btn:hover { background: rgba(255,255,255,0.25); }
-.nav-back{ left: calc(10px + env(safe-area-inset-left)); }
-.nav-logout{ right: calc(10px + env(safe-area-inset-right)); }
-
-/* Spinner full-screen (responsive) */
-.spinner-overlay{
-  min-height: 100svh;
-  display: grid; place-items: center;
-  gap: 8px;
+  z-index: 999;
 }
 
-/* ==============  BREAKPOINTS  ============== */
-
-/* Tablets <= 1024px: una columna */
-@media (max-width: 1024px){
-  .search-layout{ grid-template-columns: 1fr; }
-  .result-panel{ margin-top: var(--space); }
-  .history-card { width: 90%; }
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Móviles <= 768px */
-@media (max-width: 768px){
-  .app-bg{ padding-top: 72px; } /* espacio para nav-btns */
-
-  .search-panel, .result-panel{
-    padding: var(--space);
-    border-radius: 12px;
-  }
-
-  .card{ padding: 10px 12px; }
-  .textarea-box{ min-height: 140px; }
-
-  /* evita que el panel derecho crezca infinito */
-  .result-panel{
-    max-height: calc(100svh - 260px);
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-
-  .history-card { width: 94%; }
+/* Colocación específica */
+.nav-back {
+  left: 20px;
 }
 
-/* Móviles pequeños <= 400px */
-@media (max-width: 400px){
-  .nav-btn{ width: 40px; height: 40px; }
-  .title-left{ font-size: clamp(18px, 5vw, 22px); }
-  .result-title{ font-size: clamp(16px, 4.5vw, 20px); }
+.nav-home {
+  left: 70px;
+  /* Debajo del back, alineado */
+}
+
+.nav-logout {
+  right: 20px;
 }
